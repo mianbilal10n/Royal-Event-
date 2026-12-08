@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-champagne: #C9A45C;
+  --color-ivory: #F8F1E5;
+  --color-pearl: #FFFDF8;
+  --color-antique: #A77B36;
+  --color-espresso: #30251C;
+  --color-beige: #E8DCC8;
+  --color-muted-gold: #D9BD83;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Alex Brush", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFDF8;
+    color: #30251C;
+    overflow-x: clip;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-urdu), var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+}
+
+.arch-frame {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}
+
+.silk-texture {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(201, 164, 92, 0.06) 0%, transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(167, 123, 54, 0.05) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(255, 253, 248, 0.9) 0%, rgba(248, 241, 229, 0.7) 100%);
+}
+
+.jaali-pattern {
+  background-image:
+    radial-gradient(rgba(201, 164, 92, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(201, 164, 92, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee-ltr {
+  animation: marquee-ltr 34s linear infinite;
+}
+
+.animate-marquee-rtl {
+  animation: marquee-rtl 34s linear infinite;
+}
+
+.marquee-paused:hover .animate-marquee-ltr,
+.marquee-paused:hover .animate-marquee-rtl {
+  animation-play-state: paused;
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-whatsapp-ring {
+  animation: whatsapp-pulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-ltr,
+  .animate-marquee-rtl,
+  .animate-whatsapp-ring {
+    animation: none !important;
+  }
+}

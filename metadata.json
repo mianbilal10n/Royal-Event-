@@ -1,0 +1,6 @@
+{
+  "name": "Royal Decor Events",
+  "description": "Luxury Pakistani wedding planning, bespoke event management, and royal celebration decoration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
